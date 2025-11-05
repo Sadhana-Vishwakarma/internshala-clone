@@ -3,8 +3,6 @@ import { Building2, Calendar, FileText, Loader2, User } from "lucide-react";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 
-
-
 const index = () => {
   const router = useRouter();
   const { id } = router.query;
@@ -15,7 +13,7 @@ const index = () => {
       try {
         setloading(true);
         const res = await axios.get(
-          `http://localhost:5000/api/application/${id}`
+          `https://internshala-clone-k933.onrender.com/api/application/${id}`
         );
         console.log(res.data);
         setdata(res.data);
@@ -130,5 +128,3 @@ const index = () => {
 };
 
 export default index;
-
-

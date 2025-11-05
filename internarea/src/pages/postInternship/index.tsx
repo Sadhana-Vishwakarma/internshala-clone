@@ -15,8 +15,8 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 const index = () => {
- const [formData, setFormData] = useState({
-      title: "",
+  const [formData, setFormData] = useState({
+    title: "",
     company: "",
     location: "",
     category: "",
@@ -29,9 +29,9 @@ const index = () => {
     startDate: "",
     additionalInfo: "",
   });
- const router = useRouter();
+  const router = useRouter();
   const [isloading, setisloading] = useState(false);
-  
+
   const handleChange = (e: any) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -50,9 +50,10 @@ const index = () => {
     try {
       setisloading(true);
       const res = await axios.post(
-        "http://localhost:5000/api/internship",
-      // "https://internshala-clone-y2p2.onrender.com/api/internship",
-       formData);
+        "https://internshala-clone-k933.onrender.com/api/internship",
+        // "https://internshala-clone-y2p2.onrender.com/api/internship",
+        formData
+      );
       toast.success("internship posted successfuly");
       router.push("/adminpanel");
     } catch (error) {
@@ -62,10 +63,9 @@ const index = () => {
       setisloading(false);
     }
   };
- 
 
   return (
-     <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-lg shadow-sm p-6">
           <div className="mb-8">
@@ -77,10 +77,9 @@ const index = () => {
             </p>
           </div>
 
-           <form className="space-y-6" onSubmit={handlesubmit}>
+          <form className="space-y-6" onSubmit={handlesubmit}>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-
-                 {/* Basic Information */}
+              {/* Basic Information */}
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
@@ -99,7 +98,7 @@ const index = () => {
                   />
                 </div>
 
-                 <div>
+                <div>
                   <label className="block text-sm font-medium text-gray-700">
                     <div className="flex items-center mb-1">
                       <Building2 className="h-4 w-4 mr-1" />
@@ -117,7 +116,7 @@ const index = () => {
                 </div>
               </div>
 
-               <div className="space-y-4">
+              <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
                     <div className="flex items-center mb-1">
@@ -135,7 +134,7 @@ const index = () => {
                   />
                 </div>
 
-  <div>
+                <div>
                   <label className="block text-sm font-medium text-gray-700">
                     <div className="flex items-center mb-1">
                       <Tags className="h-4 w-4 mr-1" />
@@ -305,7 +304,7 @@ const index = () => {
                 disabled={isloading}
                 className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                 {isloading ? (
+                {isloading ? (
                   <div className="flex items-center">
                     <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-2"></div>
                     Posting Internship...
@@ -313,7 +312,6 @@ const index = () => {
                 ) : (
                   "Post Internship"
                 )}
-              
               </button>
             </div>
           </form>
@@ -324,4 +322,3 @@ const index = () => {
 };
 
 export default index;
-       

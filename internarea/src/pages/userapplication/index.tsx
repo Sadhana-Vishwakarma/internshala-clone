@@ -1,4 +1,3 @@
-
 // import React, { useEffect, useState } from "react";
 // import {
 //   Building2,
@@ -84,7 +83,6 @@
 //     return searchmatch && application.status.toLowerCase() === filter;
 //   });
 
-
 import React, { useEffect, useState } from "react";
 import {
   Building2,
@@ -138,7 +136,7 @@ const getStatusColor = (status: any) => {
 const index = () => {
   const [searchTerm, setsearchTerm] = useState("");
   const [filter, setFilter] = useState("all");
-  const user=useSelector(selectuser)
+  const user = useSelector(selectuser);
   // const [user, setuser] = useState<any>({
   //   name: "Rahul",
   //   email: "xyz@gmail.com",
@@ -150,7 +148,9 @@ const index = () => {
   useEffect(() => {
     const fetchdata = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/application");
+        const res = await axios.get(
+          "https://internshala-clone-k933.onrender.com/api/application"
+        );
         setdata(res.data);
       } catch (error) {
         console.log(error);
@@ -159,9 +159,9 @@ const index = () => {
     fetchdata();
   }, []);
   const userapplication = data.filter(
-    (app:any) => app.user?.name === user?.name
+    (app: any) => app.user?.name === user?.name
   );
-  const filteredapplications = userapplication.filter((application:any) => {
+  const filteredapplications = userapplication.filter((application: any) => {
     const searchmatch =
       application.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
       application.category.toLowerCase().includes(searchTerm.toLowerCase());
@@ -170,14 +170,15 @@ const index = () => {
     return searchmatch && application.status.toLowerCase() === filter;
   });
 
-
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-lg shadow-sm">
           {/* Header */}
           <div className="border-b border-gray-200 px-6 py-4">
-            <h1 className="text-2xl font-bold text-gray-900">My Applications</h1>
+            <h1 className="text-2xl font-bold text-gray-900">
+              My Applications
+            </h1>
             <p className="mt-1 text-sm text-gray-500">
               Track and manage your job and intenrhsip applications
             </p>
@@ -274,7 +275,7 @@ const index = () => {
                 </tr>
               </thead>
               <tbody>
-                {filteredapplications.map((application:any) => (
+                {filteredapplications.map((application: any) => (
                   <tr key={application._id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
@@ -326,7 +327,6 @@ const index = () => {
                         {application.status}
                       </span>
                     </td>
-                  
                   </tr>
                 ))}
               </tbody>

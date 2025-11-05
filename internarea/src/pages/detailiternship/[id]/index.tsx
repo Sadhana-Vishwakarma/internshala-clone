@@ -93,28 +93,27 @@ import { toast } from "react-toastify";
 //     );
 //   }
 
-
-
-
 const index = () => {
   const router = useRouter();
   const { id } = router.query;
-  const [internshipData,setinternship]=useState<any>([])
-  useEffect(()=>{
-    const fetchdata=async()=>{
+  const [internshipData, setinternship] = useState<any>([]);
+  useEffect(() => {
+    const fetchdata = async () => {
       try {
-        const res=await axios.get( `http://localhost:5000/api/internship/${id}`)     
-        setinternship(res.data)
+        const res = await axios.get(
+          `https://internshala-clone-k933.onrender.com/api/internship/${id}`
+        );
+        setinternship(res.data);
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
-    }
-    fetchdata()
-  },[id])
+    };
+    fetchdata();
+  }, [id]);
   const [availability, setAvailability] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [coverLetter, setCoverLetter] = useState("");
-  const user=useSelector(selectuser)
+  const user = useSelector(selectuser);
   if (!internshipData) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -122,33 +121,35 @@ const index = () => {
       </div>
     );
   }
-  const handlesubmitapplication=async()=>{
-    if(!coverLetter.trim()){
-      toast.error("please write a cover letter")
-      return
+  const handlesubmitapplication = async () => {
+    if (!coverLetter.trim()) {
+      toast.error("please write a cover letter");
+      return;
     }
-    if(!availability){
-      toast.error("please select your availability")
-      return
+    if (!availability) {
+      toast.error("please select your availability");
+      return;
     }
     try {
-      const applicationdata={
-        category:internshipData.category,
-        company:internshipData.company,
-        coverLetter:coverLetter,
-        user:user,
-        Application:id,
-        availability
-      }
-      await axios.post("http://localhost:5000/api/application",applicationdata)
-      toast.success("Application submit successfully")
-      router.push('/internship')
+      const applicationdata = {
+        category: internshipData.category,
+        company: internshipData.company,
+        coverLetter: coverLetter,
+        user: user,
+        Application: id,
+        availability,
+      };
+      await axios.post(
+        "https://internshala-clone-k933.onrender.com/api/application",
+        applicationdata
+      );
+      toast.success("Application submit successfully");
+      router.push("/internship");
     } catch (error) {
-      console.error(error)
-      toast.error("Failed to submit application")
+      console.error(error);
+      toast.error("Failed to submit application");
     }
-  }
-
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -162,9 +163,7 @@ const index = () => {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             {internshipData.title}
           </h1>
-          <p className="text-lg text-gray-600 mb-4">
-            {internshipData.company}
-          </p>
+          <p className="text-lg text-gray-600 mb-4">{internshipData.company}</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="flex items-center space-x-2 text-gray-600">
               <MapPin className="h-5 w-5" />
@@ -222,9 +221,7 @@ const index = () => {
           <h3 className="text-lg font-semibold text-gray-900 mb-2">
             Additional Information
           </h3>
-          <p className="text-gray-600 mb-6">
-            {internshipData.additionalInfo}
-          </p>
+          <p className="text-gray-600 mb-6">{internshipData.additionalInfo}</p>
 
           <h3 className="text-lg font-semibold text-gray-900 mb-2">
             Number of Openings
@@ -232,7 +229,7 @@ const index = () => {
           <p className="text-gray-600">{internshipData.numberOfOpening}</p>
         </div>
 
-         {/* Apply Button */}
+        {/* Apply Button */}
         <div className="p-6 flex justify-center">
           <button
             onClick={() => setIsModalOpen(true)}
@@ -260,7 +257,7 @@ const index = () => {
                 </button>
               </div>
             </div>
-<div className="p-6 space-y-6">
+            <div className="p-6 space-y-6">
               {/* Resume Section */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
@@ -284,76 +281,53 @@ const index = () => {
                   placeholder="Write your cover letter here..."
                 ></textarea>
               </div>
-              </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Your Availability
-                </h3>
-                <div className="space-y-3">
-                  {[
-                    "Yes, I am available to join immediately",
-                    "No, I am currently on notice period",
-                    "No, I will have to serve notice period",
-                    "Other",
-                  ].map((option) => (
-                    <label key={option} className="flex items-center space-x-2">
-                      <input
-                        type="radio"
-                        name=""
-                        id=""
-                        value={option}
-                        checked={availability === option}
-                        onChange={(e) => setAvailability(e.target.value)}
-                        className="h-4 w-4 text-blue-600"
-                      />
-                      <span className="text-gray-700">{option}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-              <div className="flex justify-end pt-4">
-                {user ? (
-                  <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" onClick={handlesubmitapplication}>
-                    Submit Application
-                  </button>
-                ) : (
-                  <Link
-                    href={`/`}
-                    className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
-                  >
-                    Sign up to apply
-                  </Link>
-                )}
-
-              </div>
-              </div>
-             
-
-
+            </div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              Your Availability
+            </h3>
+            <div className="space-y-3">
+              {[
+                "Yes, I am available to join immediately",
+                "No, I am currently on notice period",
+                "No, I will have to serve notice period",
+                "Other",
+              ].map((option) => (
+                <label key={option} className="flex items-center space-x-2">
+                  <input
+                    type="radio"
+                    name=""
+                    id=""
+                    value={option}
+                    checked={availability === option}
+                    onChange={(e) => setAvailability(e.target.value)}
+                    className="h-4 w-4 text-blue-600"
+                  />
+                  <span className="text-gray-700">{option}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="flex justify-end pt-4">
+            {user ? (
+              <button
+                className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+                onClick={handlesubmitapplication}
+              >
+                Submit Application
+              </button>
+            ) : (
+              <Link
+                href={`/`}
+                className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+              >
+                Sign up to apply
+              </Link>
+            )}
+          </div>
+        </div>
       )}
-
-      </div>
-   
+    </div>
   );
 };
 
 export default index;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -114,7 +114,7 @@ export default function SvgSlider() {
     { number: "600K+", label: "learners" },
   ];
   const [internships, setinternship] = useState<any[]>([]);
-const [jobs, setjob] = useState<any[]>([]);
+  const [jobs, setjob] = useState<any[]>([]);
 
   // const [internshipsList, setinternshipList] = useState<any>([]);
   // const [jobse, setjobe] = useState<any>([]);
@@ -122,10 +122,12 @@ const [jobs, setjob] = useState<any[]>([]);
     const fetchdata = async () => {
       try {
         const [internshipres, jobres] = await Promise.all([
-          axios.get( "http://localhost:5000/api/internship"),
-            // "https://internshala-clone-y2p2.onrender.com/api/internship"),
-          axios.get("http://localhost:5000/api/job"),
-            // "https://internshala-clone-y2p2.onrender.com/api/job"),
+          axios.get(
+            "https://internshala-clone-k933.onrender.com/api/internship"
+          ),
+          // "https://internshala-clone-y2p2.onrender.com/api/internship"),
+          axios.get("https://internshala-clone-k933.onrender.com/api/job"),
+          // "https://internshala-clone-y2p2.onrender.com/api/job"),
         ]);
         setinternship(internshipres.data);
         setjob(jobres.data);
@@ -375,5 +377,3 @@ const [jobs, setjob] = useState<any[]>([]);
     </div>
   );
 }
-
-

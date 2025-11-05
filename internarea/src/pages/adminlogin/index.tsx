@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import { User, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -29,7 +28,7 @@ const index = () => {
       setisloading(true);
       const res = await axios.post(
         // "https://internshala-clone-y2p2.onrender.com/api/admin/adminlogin",
-      "http://localhost:5000/api/admin/adminlogin",
+        "https://internshala-clone-k933.onrender.com/api/admin/adminlogin",
 
         formadata
       );

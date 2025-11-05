@@ -45,7 +45,7 @@ import React, { useEffect, useState } from "react";
 //   },
 // ];
 const index = () => {
-     const [filteredInternships, setfilteredInternships] = useState<any>([]);
+  const [filteredInternships, setfilteredInternships] = useState<any>([]);
   const [isFiltervisible, setisFiltervisible] = useState(false);
   const [filter, setfilters] = useState({
     category: "",
@@ -54,25 +54,25 @@ const index = () => {
     partTime: false,
     stipend: 50,
   });
- const [internshipData,setinternship]=useState<any>([])
-  useEffect(()=>{
-    const fetchdata=async()=>{
+  const [internshipData, setinternship] = useState<any>([]);
+  useEffect(() => {
+    const fetchdata = async () => {
       try {
-        const res=await axios.get("http://localhost:5000/api/internship")
-          // "https://internshala-clone-y2p2.onrender.com/api/internship")     
-        setinternship(res.data)
-        setfilteredInternships(res.data)
+        const res = await axios.get(
+          "https://internshala-clone-k933.onrender.com/api/internship"
+        );
+        // "https://internshala-clone-y2p2.onrender.com/api/internship")
+        setinternship(res.data);
+        setfilteredInternships(res.data);
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
-    }
-    fetchdata()
-  },[])
+    };
+    fetchdata();
+  }, []);
 
-
-  
-    useEffect(() => {
-    const filtered = internshipData.filter((internship:any) => {
+  useEffect(() => {
+    const filtered = internshipData.filter((internship: any) => {
       const matchesCategory = internship.category
         .toLowerCase()
         .includes(filter.category.toLowerCase());
@@ -91,7 +91,7 @@ const index = () => {
     }));
   };
 
-    const clearFilters = () => {
+  const clearFilters = () => {
     setfilters({
       category: "",
       location: "",
@@ -100,7 +100,7 @@ const index = () => {
       stipend: 50,
     });
   };
-  
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-8">
@@ -134,7 +134,7 @@ const index = () => {
                   placeholder="e.g. Marketing Intern"
                 />
               </div>
- {/* Location Filter */}
+              {/* Location Filter */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Location
@@ -195,7 +195,7 @@ const index = () => {
               </div>
             </div>
           </div>
-  <div className="flex-1">
+          <div className="flex-1">
             <div className="md:hidden mb-4">
               <button
                 onClick={() => setisFiltervisible(!isFiltervisible)}
@@ -206,8 +206,7 @@ const index = () => {
               </button>
             </div>
 
-             
-              <div className="bg-white p-4 rounded-lg shadow-sm mb-4">
+            <div className="bg-white p-4 rounded-lg shadow-sm mb-4">
               <p className="text-center font-medium text-black">
                 {filteredInternships.length} Internships found
               </p>
@@ -235,7 +234,7 @@ const index = () => {
                         <p className="text-sm">{internship.startDate}</p>
                       </div>
                     </div>
-<div className="flex items-center space-x-2 text-gray-600">
+                    <div className="flex items-center space-x-2 text-gray-600">
                       <Pin className="h-5 w-5" />
                       <div>
                         <p className="text-sm font-medium">Location</p>
@@ -266,16 +265,15 @@ const index = () => {
                     >
                       View Details
                     </Link>
-
-              </div>
-              </div>
+                  </div>
+                </div>
               ))}
-              </div>
-              </div>
-              </div>
-              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-   {/* Mobile Filters Modal */}
+      {/* Mobile Filters Modal */}
       {isFiltervisible && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 md:hidden">
           <div className="bg-white h-full w-full max-w-sm ml-auto p-6 overflow-y-auto">
@@ -363,7 +361,6 @@ const index = () => {
                 </div>
               </div>
             </div>
-           
           </div>
         </div>
       )}
@@ -373,11 +370,13 @@ const index = () => {
 
 export default index;
 
-              {/* </div>
+{
+  /* </div>
               
             
   );
 };
  
 
-export default index; */}
+export default index; */
+}

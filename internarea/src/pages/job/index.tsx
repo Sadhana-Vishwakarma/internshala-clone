@@ -114,7 +114,6 @@ const index = () => {
   //   },
   // ];
 
-
   // const [filteredjob, setfilteredjobs] = useState<any>([]);
   // const [isFiltervisible, setisFiltervisible] = useState(false);
   // const [filter, setfilters] = useState({
@@ -136,8 +135,8 @@ const index = () => {
   //      return matchesCategory && matchesLocation;
   //    });
   //     setfilteredjobs(filtered);
-  //     }, [filter, filteredJobs,]); 
-     
+  //     }, [filter, filteredJobs,]);
+
   //  const handlefilterchange = (e: any) => {
   //    const { name, value, type, checked } = e.target;
   //    setfilters((prev) => ({
@@ -145,7 +144,7 @@ const index = () => {
   //      [name]: type === "checkbox" ? checked : value,
   //    }));
   //  };
- 
+
   // const clearFilters = () => {
   //   setfilters({
   //     category: "",
@@ -157,7 +156,7 @@ const index = () => {
   //   });
   // };
 
- const [filteredjob, setfilteredjobs] = useState<any>([]);
+  const [filteredjob, setfilteredjobs] = useState<any>([]);
   const [isFiltervisible, setisFiltervisible] = useState(false);
   const [filter, setfilters] = useState({
     category: "",
@@ -167,21 +166,23 @@ const index = () => {
     salary: 50,
     experience: "",
   });
-  const [filteredJobs,setjob]=useState<any>([])
-  useEffect(()=>{
-    const fetchdata=async()=>{
-      try {
-        const res=await axios.get( "http://localhost:5000/api/job")     
-        setjob(res.data)
-        setfilteredjobs(res.data)
-      } catch (error) {
-        console.log(error)
-      }
-    }
-    fetchdata()
-  },[])
+  const [filteredJobs, setjob] = useState<any>([]);
   useEffect(() => {
-    const filtered = filteredJobs.filter((job:any) => {
+    const fetchdata = async () => {
+      try {
+        const res = await axios.get(
+          "https://internshala-clone-k933.onrender.com/api/job"
+        );
+        setjob(res.data);
+        setfilteredjobs(res.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchdata();
+  }, []);
+  useEffect(() => {
+    const filtered = filteredJobs.filter((job: any) => {
       const matchesCategory = job.category
         .toLowerCase()
         .includes(filter.category.toLowerCase());
@@ -209,7 +210,6 @@ const index = () => {
       experience: "",
     });
   };
-
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -375,7 +375,7 @@ const index = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
-                      Jobs
+                        Jobs
                       </span>
                       <div className="flex items-center space-x-1 text-green-600">
                         <Clock className="h-4 w-4" />
@@ -384,7 +384,6 @@ const index = () => {
                     </div>
                     <Link
                       href={`/detailjob/${job._id}`}
-                     
                       className="text-blue-600 hover:text-blue-700 font-medium"
                     >
                       View Details
@@ -505,9 +504,8 @@ const index = () => {
 
 export default index;
 
-
 //  return<div>index</div>
-  
+
 // };
 
 // export default index;

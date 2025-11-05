@@ -120,16 +120,16 @@ import { selectuser } from "@/Feature/Userslice";
 //   const index = () => {
 //     const router = useRouter();
 //     const { id } = router.query;
-  
+
 //     const jobdata = filteredJobs.find((job) => job._id === id);
-  
+
 //       const [availability, setAvailability] = useState("");
 //     const [isModalOpen, setIsModalOpen] = useState(false);
 //     const [coverLetter, setCoverLetter] = useState("");
 //     const user = true;
 //     // const user = null; // temporary until Redux setup is complete
 //     // const user=useSelector(selectuser)
-  
+
 //     if (!jobdata) {
 //       return (
 //         <div className="min-h-screen items-center flex justify-center ">
@@ -138,23 +138,24 @@ import { selectuser } from "@/Feature/Userslice";
 //       );
 //     }
 
-
 //   const handlesubmitapplication = async () => {
 //     if (!coverLetter.trim()) {
 //       toast.error("please write a cover letter");
 //       return;
 //     }
 // };
-   
+
 const index = () => {
-  const user=useSelector(selectuser)
+  const user = useSelector(selectuser);
   const router = useRouter();
   const { id } = router.query;
   const [jobdata, setjob] = useState<any>([]);
   useEffect(() => {
     const fetchdata = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/job/${id}`);
+        const res = await axios.get(
+          `https://internshala-clone-k933.onrender.com/api/job/${id}`
+        );
         setjob(res.data);
       } catch (error) {
         console.log(error);
@@ -192,7 +193,7 @@ const index = () => {
         availability,
       };
       await axios.post(
-        "http://localhost:5000/api/application",
+        "https://internshala-clone-k933.onrender.com/api/application",
         applicationdata
       );
       toast.success("Application submit successfully");
@@ -233,7 +234,7 @@ const index = () => {
           <div className="mt-4 flex items-center space-x-2">
             <Clock className="h-4 w-4 text-green-500" />
             <span className="text-green-500 text-sm">
-              Posted on {jobdata.createAt} 
+              Posted on {jobdata.createAt}
             </span>
           </div>
         </div>
