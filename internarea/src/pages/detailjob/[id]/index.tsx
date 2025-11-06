@@ -153,9 +153,7 @@ const index = () => {
   useEffect(() => {
     const fetchdata = async () => {
       try {
-        const res = await axios.get(
-          `https://internshala-clone-k933.onrender.com/api/job/${id}`
-        );
+        const res = await axios.get(`http://localhost:5000/api/job/${id}`);
         setjob(res.data);
       } catch (error) {
         console.log(error);
@@ -193,7 +191,7 @@ const index = () => {
         availability,
       };
       await axios.post(
-        "https://internshala-clone-k933.onrender.com/api/application",
+        "http://localhost:5000/api/application",
         applicationdata
       );
       toast.success("Application submit successfully");

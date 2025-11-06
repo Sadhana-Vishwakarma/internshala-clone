@@ -101,7 +101,7 @@ const index = () => {
     const fetchdata = async () => {
       try {
         const res = await axios.get(
-          `https://internshala-clone-k933.onrender.com/api/internship/${id}`
+          `http://localhost:5000/api/internship/${id}`
         );
         setinternship(res.data);
       } catch (error) {
@@ -140,7 +140,7 @@ const index = () => {
         availability,
       };
       await axios.post(
-        "https://internshala-clone-k933.onrender.com/api/application",
+        "http://localhost:5000/api/application",
         applicationdata
       );
       toast.success("Application submit successfully");
