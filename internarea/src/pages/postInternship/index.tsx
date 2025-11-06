@@ -50,7 +50,7 @@ const index = () => {
     try {
       setisloading(true);
       const res = await axios.post(
-        "http://localhost:5000/api/internship",
+        "https://internshala-clone-9o2t.onrender.com/api/internship",
         // "https://internshala-clone-y2p2.onrender.com/api/internship",
         formData
       );

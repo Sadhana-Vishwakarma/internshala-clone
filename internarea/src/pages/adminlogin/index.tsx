@@ -28,7 +28,7 @@ const index = () => {
       setisloading(true);
       const res = await axios.post(
         // "https://internshala-clone-y2p2.onrender.com/api/admin/adminlogin",
-        "http://localhost:5000/api/admin/adminlogin",
+        "https://internshala-clone-9o2t.onrender.com/api/admin/adminlogin",
 
         formadata
       );

@@ -122,9 +122,11 @@ export default function SvgSlider() {
     const fetchdata = async () => {
       try {
         const [internshipres, jobres] = await Promise.all([
-          axios.get("http://localhost:5000/api/internship"),
+          axios.get(
+            "https://internshala-clone-9o2t.onrender.com/api/internship"
+          ),
           // "https://internshala-clone-y2p2.onrender.com/api/internship"),
-          axios.get("http://localhost:5000/api/job"),
+          axios.get("https://internshala-clone-9o2t.onrender.com/api/job"),
           // "https://internshala-clone-y2p2.onrender.com/api/job"),
         ]);
         setinternship(internshipres.data);

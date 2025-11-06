@@ -58,7 +58,9 @@ const index = () => {
   useEffect(() => {
     const fetchdata = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/internship");
+        const res = await axios.get(
+          "https://internshala-clone-9o2t.onrender.com/api/internship"
+        );
         // "https://internshala-clone-y2p2.onrender.com/api/internship")
         setinternship(res.data);
         setfilteredInternships(res.data);
